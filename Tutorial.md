@@ -1,7 +1,6 @@
 This is a moderately technical tutorial that also shows you some of the backend.
 
-
-== Creating our first nuggets ==
+## Creating our first nuggets
 
 The first thing to do is to [Installation download and install] Freex.
 
@@ -9,7 +8,7 @@ Assuming that's all working, the next step is to create a new .freex file. As so
 
 To do this, just open up a new file in your data directory - let's call it 'emacs.freex'. Type in some text like:
 
-    _"emacs outshines all other editing software in approximately the same way that the noonday sun does the stars. It is not just bigger and brighter; it simply makes everything else vanish". — [http://www.cryptonomicon.com/beginning.html Neal Stephenson]_
+    _"emacs outshines all other editing software in approximately the same way that the noonday sun does the stars. It is not just bigger and brighter; it simply makes everything else vanish". — [Neal Stephenson](http://www.cryptonomicon.com/beginning.html_
 
 Now, save it. Congratulations - you just added your first nugget to the database. To test this, try typing 'emacs', or just editing the line above that contains the word 'emacs'. You should see it now highlighted with a link. Try putting the cursor over 'emacs' and pressing ENTER... nothing happens. That's because you just followed a link right back to where you already were.
 
@@ -24,7 +23,7 @@ Notice that if you type 'emacs' now, place the cursor on it, and press SHIFT-ENT
 (We use the term 'nugget' throughout to mean 'document' or 'piece of text', since nuggets will not always equate to files. More on this later.)
 
 
-== Going behind the scenes ==
+## Going behind the scenes
 
 So now we have two nuggets. Let's examine a little what's going on behind the scenes before we carry on. Peek at your data directory. You should see something like this:
 
