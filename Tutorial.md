@@ -8,15 +8,15 @@ Assuming that's all working, the next step is to create a new .freex file. As so
 
 To do this, just open up a new file in your data directory - let's call it 'emacs.freex'. Type in some text like:
 
-    _"emacs outshines all other editing software in approximately the same way that the noonday sun does the stars. It is not just bigger and brighter; it simply makes everything else vanish". — [Neal Stephenson](http://www.cryptonomicon.com/beginning.html_
+*"emacs outshines all other editing software in approximately the same way that the noonday sun does the stars. It is not just bigger and brighter; it simply makes everything else vanish". — [Neal Stephenson](http://www.cryptonomicon.com/beginning.html)*
 
 Now, save it. Congratulations - you just added your first nugget to the database. To test this, try typing 'emacs', or just editing the line above that contains the word 'emacs'. You should see it now highlighted with a link. Try putting the cursor over 'emacs' and pressing ENTER... nothing happens. That's because you just followed a link right back to where you already were.
 
 Time to create another nugget. Let's call it 'lisp.freex'. Fill it with some text, e.g.:
 
-    _A girl goes to the doctor to have her cold treated. The doctor lifts up her top to listen to her chest and says, "nice big breaths."_
+*A girl goes to the doctor to have her cold treated. The doctor lifts up her top to listen to her chest and says, "nice big breaths."*
 
-    _The girl replies, "Yeth, and I'm only 14!"_
+*The girl replies, "Yeth, and I'm only 14!"*
 
 Notice that if you type 'emacs' now, place the cursor on it, and press SHIFT-ENTER, you will be magically transported to the 'emacs' nugget.
 
@@ -27,7 +27,6 @@ Notice that if you type 'emacs' now, place the cursor on it, and press SHIFT-ENT
 
 So now we have two nuggets. Let's examine a little what's going on behind the scenes before we carry on. Peek at your data directory. You should see something like this:
 
-<code>
     66 budokan:.../freex/testdocs>ll
     total 32K
     drwxrwxr-x 12 greg greg 4.0K 2007-09-19 05:03 ..
@@ -35,30 +34,23 @@ So now we have two nuggets. Let's examine a little what's going on behind the sc
     -rw-rw-r--  1 greg greg    8 2007-09-19 05:04 lisp.freex
     -rw-r--r--  1 greg greg  11K 2007-09-19 05:04 freex.db
     drwxrwxr-x  3 greg greg 4.0K 2007-09-19 05:11 .
-</code>
 
 As you'd expect, both of the .freex files are plain ascii text, containing whatever you typed. The real magic is hidden inside freex.db. Fire up sqlite (by typing 'sqlite' or maybe 'sqlite3') so that we can peer inside it:
 
-<code>
     62 budokan:.../freex/testdocs>sqlite freex.db
     SQLite version 3.3.13
     Enter ".help" for instructions
-</code>
 
 and enter the following query:
 
-<code>
     select * from nuggets;
-</code>
 
 (N.B. for some reason, the asterisk characters aren't showing up in the code sections...)
 
 This is a very simple SQL query that's asking the database to tell us everything it knows about the nuggets in our database. It reports back:
 
-<code>
     1| emacs outshines all other [snip] |2007-09-19 05:03:53.410275|emacs.freex
     2| A girl goes to the doctor [snip] |2007-09-19 05:04:36.098915|lisp.freex
-</code>
 
 As you can probably guess, this tells us that:
 
@@ -69,39 +61,31 @@ As you can probably guess, this tells us that:
 
 If you're curious, you can inspect the database further. To see the full schema:
 
-<code>
     select * from sqlite_master;
-</code>
 
 Definitely worth a muse, but beyond the scope of this document.
 
 Just for completeness, let's take a quick spin in python, which provides the backend interface to the database to emacs, before we jump back into the driver's seat. Fire up a python or ipython shell, and try something like this:
 
-<code>
     from freex_sqlalchemy import *
     fsqa = create_fsqa('/home/greg/docs/freex/freex.db',False,file_ext='freex')
-</code>
 
 'freex_sqlalchemy.py' contains all the backend python database code, and provides the API that emacs uses for getting and setting nuggets. The three arguments to 'create_fsqa' tell it:
 
-    * to load (or create) the freex.db sqlite database
-    * not to use any lisp code (since we're not calling it from within emacs)
-    * and that our files have a .freex extension.
+* to load (or create) the freex.db sqlite database
+* not to use any lisp code (since we're not calling it from within emacs)
+* and that our files have a .freex extension.
 
 Now, we can start to query the database:
 
-<code>
     In [2]: get_all_aliases()
     Out[2]: ['emacs', 'python']
-</code>
 
 Ok. Enough infrastructure. Let's play some more. Open Emacs up again. Create a new .freex file called 'elisp.freex'. Now, we want to represent the fact that 'elisp' belongs to both 'emacs' and 'lisp'. If 'emacs' and 'lisp' were directories, this would be like saying that we wanted 'elisp' to exist in both.
 
 This is easy to do. Just run M-x freex-meta-insert-metadata-here (C-cm), and you should see a grey metadata overlay appear in the midst of your text. It tells you a bunch of things you already know, but the fun part is that it got all this by querying the database, and if you edit the fields, you'll be able to transparently update the database. Just place your cursor inside the small darker grey box to the right of 'tag-parents', and type:
 
-<code>
     emacs; lisp
-</code>
 
 In other words, the tag-parents line should look like this:
 
@@ -113,8 +97,8 @@ Let's test this out. If 'elisp' belongs to 'emacs', then that means that 'emacs'
 
 Play around with this. Let's try adding a tag-parent for a nugget that doesn't exist yet. Make 'lisp' belong to 'programming'. Voila! You should now have a 'programming.freex'. Before we go any further, make sure that you've set things up so that:
 
-    * 'elisp' has 'emacs' and 'lisp' as tag-parents
-    * 'lisp' has 'programming' as a tag-parent
+* 'elisp' has 'emacs' and 'lisp' as tag-parents
+* 'lisp' has 'programming' as a tag-parent
 
 For the final part of the tutorial, I'm going to try and demonstrate a pretty meaty idea, so saddle up your mind.
 
