@@ -21,11 +21,11 @@ Added [Quickstart](https://github.com/gregdetre/emacs-freex/wiki/Quickstart).
 Uploaded [0.3.2](http://emacs-freex.googlecode.com/files/freex-0.3.2.tar.gz).
 
 
-== 19th September 2007 ==
+## 19th September 2007
 
 Added basic [Installation](https://github.com/gregdetre/emacs-freex/wiki/Installation) instructions and [Tutorial](https://github.com/gregdetre/emacs-freex/wiki/Tutorial).
 
 
-== 16th September 2007 ==
+## 16th September 2007
 
 We've just uploaded the first release version, [0.3.1](http://emacs-freex.googlecode.com/files/freex-0.3.1.tar.gz).
