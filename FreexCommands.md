@@ -7,7 +7,7 @@ The purpose of several of the commands accessible within Freex mode via M-x free
 
 # Details
 
-## freex-embed-all-tag-children*
+## freex-embed-all-tag-children
 
 This creates a special buffer that embeds all the nuggets tagged with the current nugget, including the current nugget. For instance, let's say you're interested in everything to do with 'elisp'. You open up 'elisp.freex', and then run freex-embed-all-tag-children, to see everything that relates to elisp, including the main elisp nugget itself.
 
@@ -26,12 +26,6 @@ Freex was intended to be heavily xml-based, so to insert headings of different l
     <sect level="2">`This is a level 2 heading`</sect>
 
 It will automatically get fontified. To save typing all of that yourself, you could just type 'hello', select it, and run this function. Or, more conveniently, just use one of the wrappers for it, e.g. freex-fontify-insert-sect-element-1.
-
-----
-
-## freex-sqlalchemy-modifier
-
-`[i` don't remember. And I can't seem to find it with grep. It could be some Pymacs black magic. If this is bugging you, I can look again more closely`]` - Greg D
 
 ----
 
