@@ -1,8 +1,8 @@
-[http://emacs-freex.googlecode.com Emacs Freex mode] is a minor mode for organizing and editing a massively-hyperlinked database of your notes and ideas. It's a personal wiki on steroids.
+[Emacs Freex mode](https://github.com/gregdetre/emacs-freex) is a minor mode for organizing and editing a massively-hyperlinked database of your notes and ideas. It's a personal wiki on steroids.
 
-If you learn best by doing, then you might want to skip to the [Quickstart] or [Tutorial] to start with.
+If you learn best by doing, then you might want to skip to the [Quickstart](https://github.com/gregdetre/emacs-freex/wiki/Quickstart) or [Tutorial](https://github.com/gregdetre/emacs-freex/wiki/Tutorial) to start with.
 
-Freex mode is a minor mode designed to help you deal with all of your notes and ideas. It has features and ideals in common with [http://mwolson.org/projects/EmacsMuse.html Emacs Muse], [http://howm.sourceforge.jp/ Howm], [http://dto.freeshell.org/notebook/Linkd.html linkd], [http://www.emacswiki.org/cgi-bin/wiki/OrgMode org], and probably a flotilla of other modes that we don't even know about.
+Freex mode is a minor mode designed to help you deal with all of your notes and ideas. It has features and ideals in common with [Emacs Muse](http://mwolson.org/projects/EmacsMuse.html), [Howm](http://howm.sourceforge.jp/), [linkd](http://dto.freeshell.org/notebook/Linkd.html), [org](http://www.emacswiki.org/cgi-bin/wiki/OrgMode), and probably a flotilla of other modes that we don't even know about.
 
 Freex mode has 3 major infrastructural features that separate it from other offerings:
 
