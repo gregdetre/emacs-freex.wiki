@@ -21,4 +21,5 @@ In ipython
 > overlays' red, green and blue values darker by a stepsize of
 > 20 (out of 256).
 
-* **How to display metadata** : dunno
+* **display metadata** : dunno
+* **get a region out of an embedded nugget** : dunno.
