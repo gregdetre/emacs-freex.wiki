@@ -14,3 +14,4 @@ In ipython
 
 * **Rename a nugget** : dunno.
 * **Change the background color of an embedded nugget** : dunno.
+* **How to display metadata** : dunno
