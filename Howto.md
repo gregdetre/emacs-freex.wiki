@@ -13,5 +13,12 @@ In ipython
 
 
 * **Rename a nugget** : dunno.
-* **Change the background color of an embedded nugget** : dunno.
+* **Change the background color of an embedded nugget** : apparently it only works on light backgrounds, there's a freex-embed-color-step variable which description reads : 
+
+> This is the global color step size used to determine how
+> much to increment the color depth based on an overlay's
+> priority. The default (get-color-from-priority) makes
+> overlays' red, green and blue values darker by a stepsize of
+> 20 (out of 256).
+
 * **How to display metadata** : dunno
