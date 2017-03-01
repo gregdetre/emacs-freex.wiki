@@ -2,4 +2,12 @@
 
 * **Find a nugget**:  M-x freex-meta-find RET (or C-c f, but it will only work if you're already in freex-mode)
 
-* **Delete a nugget** : remove the corresponding file then run freex-meta-update-index. When prompted for a new filename for the deleted nugget just press Enter. The nugget will be removed from the database. You can use the python freex_sqlalchemy.py provided with the distribution to make sure it went away. In ipython, import freex_sqlalchemy then do freex_sqlalchemy.get_all_filenames() or freex_sqlalchemy.get_all_aliases()
+* **Delete a nugget** : remove the corresponding file then run freex-meta-update-index. When prompted for a new filename for the deleted nugget just press Enter. The nugget will be removed from the database. You can use the python freex_sqlalchemy.py provided with the distribution to make sure it went away. 
+
+In ipython
+
+`import freex_sqlalchemy `
+`freex_sqlalchemy.create_fsqa("/home/ychaouche/.emacs.d/freex/freex.db",0) #change this to the location of your freex database file.`
+`freex_sqlalchemly.create_fsqa()`
+`freex_sqlalchemy.get_all_filenames()`
+`freex_sqlalchemy.get_all_aliases()`
